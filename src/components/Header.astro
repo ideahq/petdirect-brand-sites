@@ -2,18 +2,28 @@
 import Navigation from './Navigation';
 import { theme } from '../utils/theme';
 
-let links = [
+let links: { name: string; url: string; external?: boolean }[] = [
     {
         name: "Shop",
-        url: `https://petdirect.co.nz/b/${theme.id}`
+        url: `https://petdirect.co.nz/b/${theme.id}`,
+        external: true
     }
-]
+];
+
+if (theme.id === 'wild-paw') {
+    links = [
+        { name: "Dog", url: "/" },
+        { name: "Cat", url: "/cat" },
+        ...links
+    ];
+}
 ---
 
 <header>
     <Navigation
         client:visible
         name={theme.name}
+        currentPath={Astro.url.pathname}
         logo={`/${theme.id}/logo.svg`}
         links={links}
     />

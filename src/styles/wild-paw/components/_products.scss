@@ -1,0 +1,11 @@
+// "View cat products" button, matching the cat hero colour
+.products-other-pet-btn--cat {
+    @include button-variant(
+        #00AEEF,
+        #00AEEF,
+        $color: $white,
+        $hover-color: $white,
+        $active-color: $white,
+        $disabled-color: $white
+    );
+}

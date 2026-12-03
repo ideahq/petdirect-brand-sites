@@ -17,11 +17,19 @@ const Slides: SlidesProps = ({slides}) => {
     const handleClick = (direction: 'left' | 'right') => {
         if (!scroller.current) return;
         const scrollerEl = scroller.current;
-        let scrollAmount = scrollerEl.firstChild.clientWidth;
-        if (direction === 'left') {
-            scrollAmount = scrollAmount * -1;
-        }
-        scrollerEl.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        const slideEls = scrollerEl.children as HTMLCollectionOf<HTMLElement>;
+        if (slideEls.length < 2) return;
+
+        // Distance between the starts of two slides (slide width + gap). Scrolling to an
+        // exact multiple of this lands precisely on a snap point, rather than relying on
+        // the browser's scroll-snap to round up (which Safari doesn't do reliably).
+        const step = slideEls[1].offsetLeft - slideEls[0].offsetLeft;
+        const currentIndex = Math.round(scrollerEl.scrollLeft / step);
+        const targetIndex = currentIndex + (direction === 'left' ? -1 : 1);
+        const maxScroll = scrollerEl.scrollWidth - scrollerEl.clientWidth;
+        const left = Math.min(Math.max(targetIndex * step, 0), maxScroll);
+
+        scrollerEl.scrollTo({ left, behavior: 'smooth' });
     };
     
     return (
@@ -31,7 +39,9 @@ const Slides: SlidesProps = ({slides}) => {
                     {controls.map((control, i) =>
                         <div className="slide-button" key={i}>
                             <Button
-                                variant="close"
+                                variant="link"
+                                className="slide-button-control"
+                                aria-label={control === 'left' ? 'Previous products' : 'Next products'}
                                 onClick={() => handleClick(control)}
                             >
                                 {control === 'left' ? (
@@ -52,7 +62,7 @@ const Slides: SlidesProps = ({slides}) => {
                         gap={3}
                         className="slide"
                         key={i}
-                        target="_blank"
+                        target={slide.url === '#' ? undefined : "_blank"}
                     >
                         <img src={slide.image} />
                         {!!slide.name && (

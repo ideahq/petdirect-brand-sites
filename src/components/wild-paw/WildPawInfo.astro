@@ -1,32 +1,42 @@
 ---
 import { Col, Row, Stack } from 'react-bootstrap';
-const points = [
-    {
-        image: "active-energy",
-        text: "Active Energy",
-    },
-    {
-        image: "healthy-digestion",
-        text: "Healthy Digestion",
-    },
-    {
-        image: "natural-ingredients",
-        text: "Made with Natural Ingredients",
-    },
-    {
-        image: "immune-health",
-        text: "Immune Health",
-    }
-];
+
+interface Props {
+    pet?: 'dog' | 'cat';
+}
+
+const { pet = 'dog' } = Astro.props;
+
+// Each label is a list of lines, rendered with line breaks between them
+const pointsByPet: Record<'dog' | 'cat', { image: string; lines: string[] }[]> = {
+    dog: [
+        { image: "active-energy", lines: ["Active Energy"] },
+        { image: "healthy-digestion", lines: ["Healthy Digestion"] },
+        { image: "natural-ingredients", lines: ["Made with Natural Ingredients"] },
+        { image: "immune-health", lines: ["Immune Health"] }
+    ],
+    cat: [
+        { image: "cat/complete-and-balanced", lines: ["Complete", "& Balanced"] },
+        { image: "cat/healthy-skin-and-coat", lines: ["Healthy", "Skin & Coat"] },
+        { image: "cat/healthy-weight", lines: ["Healthy", "Weight"] },
+        { image: "cat/nutritionally-formulated", lines: ["Nutritionally", "Formulated"] }
+    ]
+};
+
+const points = pointsByPet[pet];
 ---
 
-<div class="info">
+<div class={`info info--${pet}`}>
     <Row>
         {points.map((point, i) =>
             <Col xs={12} md={3} key={i}>
                 <Stack gap={3} className="align-items-center">
-                    <img src={`/wild-paw/info/${point.image}.svg`} />
-                    <span class="lead">{point.text}</span>
+                    <img src={`/wild-paw/info/${point.image}.svg`} alt="" />
+                    <span class="lead">
+                        {point.lines.map((line, j) => (
+                            <Fragment>{j > 0 && <br />}{line}</Fragment>
+                        ))}
+                    </span>
                 </Stack>
             </Col>
         )}

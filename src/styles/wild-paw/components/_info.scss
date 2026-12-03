@@ -18,4 +18,9 @@
         height: $spacer * 6;
         width: $spacer * 6;
     }
+    
+    // Cat benefits: bold labels, matching the cat page design
+    &--cat .lead {
+        font-weight: $font-weight-bold;
+    }
 }
