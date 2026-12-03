@@ -38,6 +38,17 @@
                 transform: translateY(-50%) translateX(50%);
             }
         }
+        
+        .slide-button-control {
+            color: var(--#{$prefix}body-color);
+            padding: 0;
+            line-height: 1;
+            
+            svg {
+                width: $spacer * 2;
+                height: $spacer * 2;
+            }
+        }
     }
     
     .slide-scroller {

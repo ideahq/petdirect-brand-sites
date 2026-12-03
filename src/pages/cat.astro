@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Stack } from 'react-bootstrap';
+import Hero from '../components/Hero.astro';
+import Products from '../components/Products.astro';
+import WildPawInfo from '../components/wild-paw/WildPawInfo.astro';
+import Gallery from '../components/Gallery.astro';
+import { theme } from '../utils/theme';
+
+// This page only exists for the Wild Paw theme
+if (theme.id !== 'wild-paw') {
+    return new Response(null, { status: 404 });
+}
+---
+
+<Layout>
+    <Stack>
+        <Hero pet="cat" />
+        <Products pet="cat" />
+        <WildPawInfo pet="cat" />
+        <Gallery pet="cat" />
+    </Stack>
+</Layout>

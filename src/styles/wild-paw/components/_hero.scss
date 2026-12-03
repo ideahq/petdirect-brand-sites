@@ -27,6 +27,13 @@
             max-width: ($spacer * 20);
             margin: ($spacer * 2) 0 0 ($spacer * 2);
         }
+        
+        &--cat {
+            
+            @include media-breakpoint-up(lg) {
+                max-width: ($spacer * 24);
+            }
+        }
     }
     
     .hero-copy {
@@ -41,6 +48,10 @@
             padding: $spacer * 2;
             margin: 0;
             font-size: $lead-font-size;
+        }
+
+        &--cat {
+            background: #00AEEF;
         }
     }
     

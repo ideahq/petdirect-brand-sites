@@ -1,6 +1,12 @@
 ---
 import { theme } from '../utils/theme';
 import { Col, Image, Row, Stack } from 'react-bootstrap';
+
+interface Props {
+    pet?: string;
+}
+
+const { pet = 'dog' } = Astro.props;
 ---
 
 <div class="hero">
@@ -37,19 +43,31 @@ import { Col, Image, Row, Stack } from 'react-bootstrap';
             <Col xs={12}>
                 <Image
                     fluid
-                    src={`/wild-paw/dog.webp`}
-                    className="hero-image"
+                    src={`/wild-paw/${pet}.webp`}
+                    className={`hero-image hero-image--${pet}`}
                 />
             </Col>
             <Col xs={12}>
-                <div class="hero-copy">
-                    At Wild Paw, we’re committed to providing dogs with food that’s
-                    as natural as it is nourishing. Inspired by the instinctive spirit
-                    of every dog, Wild Paw stands for a return to simple, honest
-                    nutrition. We use only ingredients we’d choose for our own dogs.
-                    Each bite is packed with premium proteins, essential nutrients,
-                    and wholesome goodness.
-                </div>
+                {pet === 'cat' ? (
+                    <div class={`hero-copy hero-copy--${pet}`}>
+                        At Wild Paw™, we’re committed to providing cats with food that’s
+                        as delicious as it is nourishing. Inspired by the natural instincts
+                        and curious spirit of every cat, Wild Paw™ stands for simple,
+                        honest nutrition. Our carefully crafted recipes combine quality
+                        proteins with essential vitamins and minerals to support their
+                        health and wellbeing. Every bite is packed with wholesome goodness
+                        to keep your feline friend happy, healthy and thriving.
+                    </div>
+                ) : (
+                    <div class={`hero-copy hero-copy--${pet}`}>
+                        At Wild Paw™, we’re committed to providing {pet}s with food that’s
+                        as natural as it is nourishing. Inspired by the instinctive spirit
+                        of every {pet}, Wild Paw stands for a return to simple, honest
+                        nutrition. We use only ingredients we’d choose for our own {pet}s.
+                        Each bite is packed with premium proteins, essential nutrients,
+                        and wholesome goodness.
+                    </div>
+                )}
             </Col>
         </Row>
     )}

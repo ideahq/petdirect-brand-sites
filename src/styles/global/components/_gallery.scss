@@ -5,4 +5,9 @@
         --#{$prefix}gutter-x: #{$spacer * .5};
         --#{$prefix}gutter-y: #{$spacer * .5};
     }
+    
+    // Crop non-square images to fill their square tile instead of stretching
+    .ratio > img {
+        object-fit: cover;
+    }
 }

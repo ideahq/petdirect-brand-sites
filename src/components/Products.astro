@@ -2,6 +2,17 @@
 import Slides from './Slides';
 import { theme } from '../utils/theme';
 
+interface Props {
+    pet?: 'dog' | 'cat';
+}
+
+const { pet = 'dog' } = Astro.props;
+
+// Link to the other pet's page, shown under the Wild Paw range
+const otherPet = pet === 'dog'
+    ? { name: 'cat', url: '/cat' }
+    : { name: 'dog', url: '/' };
+
 let title = "6 Paw-licking good flavours";
 let slides = [
     {
@@ -53,6 +64,41 @@ if (theme.id === 'wild-paw') {
     ];
 }
 
+if (theme.id === 'wild-paw' && pet === 'cat') {
+    slides = [
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-indoor-chicken-mousse-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/chicken-mousse-in-sauce.webp`,
+            name: "Chicken Mousse in Sauce"
+        },
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-kitten-chicken-pate-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/chicken-in-bone-broth.webp`,
+            name: "Chicken in Bone Broth"
+        },
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-indoor-duck-liver-pate-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/duck-and-liver-in-bone-broth.webp`,
+            name: "Duck & Liver in Bone Broth"
+        },
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-chicken-seafood-pate-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/chicken-and-seafood-in-bone-broth.webp`,
+            name: "Chicken & Seafood in Bone Broth"
+        },
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-healthy-skin-coat-seafood-pate-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/seafood-in-bone-broth.webp`,
+            name: "Seafood in Bone Broth"
+        },
+        {
+            url: `https://petdirect.co.nz/p/wild-paw-healthy-weight-tuna-mousse-wet-cat-food/`,
+            image: `/${theme.id}/products/cat/tuna-mousse-in-sauce.webp`,
+            name: "Tuna Mousse in Sauce"
+        }
+    ];
+}
+
 if (theme.id === 'calibre') {
     title = "Shop our products";
     slides = [];
@@ -65,4 +111,9 @@ if (theme.id === 'calibre') {
         slides={slides}
         client:visible
     />
+    {theme.id === 'wild-paw' && (
+        <div class="products-other-pet text-center mt-3">
+            <a href={otherPet.url} class={`btn btn-primary btn-lg products-other-pet-btn products-other-pet-btn--${otherPet.name}`}>View {otherPet.name} products</a>
+        </div>
+    )}
 </div>
